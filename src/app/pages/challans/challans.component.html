@@ -48,7 +48,22 @@
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <label>Sales Order Number <sup>*</sup></label>
-                                <select class="form-control" formControlName="Sales_Order_Number" [ngClass]="{
+                                <div *ngIf="SalesOrderMessage"
+                                    [ngClass]="isSaleorderExists ? 'text-danger' : 'text-success'" class="mt-2">
+                                    {{ SalesOrderMessage }}
+                                </div>
+                                <select class="form-control" formControlName="Sales_Order_Number"
+                                    (change)="onSalesOrderNumberSelect($any($event.target).value)">
+                                    <option value="">-- Select Sales Order Number --</option>
+                                    <option *ngFor="let r of AllSaleorders" [value]="r.Sales_Order_Number">
+                                        {{r.Sales_Order_Number}}
+                                    </option>
+                                    <!-- <option *ngFor="let r of Allinletchallan" [value]="r.Sales_Order_Number">
+                                        {{r.Sales_Order_Number}}
+                                    </option> -->
+                                </select>
+
+                                <!-- <select class="form-control" formControlName="Sales_Order_Number" [ngClass]="{
                         'is-invalid': submitted && Addinletchallanform.get('Sales_Order_Number')?.invalid}">
                                     <option value="">-- Select Sales Order Number --</option>
                                     <option *ngFor="let order of AllSaleorders" [value]="order.Sales_Order_Number">
@@ -57,7 +72,7 @@
                                 </select>
                                 <div class="invalid-feedback">
                                     Sales Order Number is required.
-                                </div>
+                                </div> -->
                             </div>
 
                             <div class="col-md-4 mb-3">
@@ -266,7 +281,22 @@
 
                             <div class="col-md-6">
                                 <label>Vehicle Number</label>
-                                <input class="form-control" formControlName="Vehicle_Number">
+                                <input type="text" class="form-control" formControlName="Vehicle_Number" maxlength="13"
+                                    [ngClass]="{
+                             'is-invalid': Addinletchallanform.get('Vehicle_Number')?.invalid &&
+                          Addinletchallanform.get('Vehicle_Number')?.touched }">
+
+                                <div class="text-danger" *ngIf="Addinletchallanform.get('Vehicle_Number')?.touched &&
+               Addinletchallanform.get('Vehicle_Number')?.errors?.['minlength']">
+                                    Vehicle number must contain at least 10 characters.
+                                </div>
+
+                                <div class="text-danger" *ngIf="Addinletchallanform.get('Vehicle_Number')?.touched &&
+               Addinletchallanform.get('Vehicle_Number')?.errors?.['maxlength']">
+                                    Vehicle number cannot exceed 10 characters.
+                                </div>
+                                <!-- <label>Vehicle Number</label>
+                                <input class="form-control" formControlName="Vehicle_Number"> -->
                             </div><br>
 
                             <div class="col-md-6">
@@ -524,40 +554,17 @@
                         <div formArrayName="vendoritems">
                             <div *ngFor="let product of vendoritems.controls; let i=index" [formGroupName]="i">
                                 <div class="row">
-                                  
                                     <div class="col-md-4">
-    <label for="Product_Name">Product Name<sup>*</sup></label>
-
-    <input
-        type="text"
-        class="form-control"
-        placeholder="Product"
-        formControlName="Product_Name"
-        (blur)="onProductNameChange(i)"
-        [ngClass]="{
-            'is-invalid':
-            (submitted || product.get('Product_Name')?.touched) &&
-            product.get('Product_Name')?.invalid
-        }">
-
-    <div class="invalid-feedback"
-        *ngIf="(submitted || product.get('Product_Name')?.touched) &&
-        product.get('Product_Name')?.errors?.['required']">
-        Product Name is required
-    </div>
-</div>
-
-                                    <!-- <div class="col-md-4">
                                         <label for="Product_Name">Product Name<sup>*</sup></label>
-                                        <input class="form-control" placeholder="Product" formControlName="Product_Name" (click)="onProductNameChange(i)"
-                                            [ngClass]="{'is-invalid': (submitted || product.get('Product_Name')?.touched) &&
-                                            product.get('Product_Name')?.invalid }">
+                                        <input type="text" class="form-control" placeholder="Product"
+                                            formControlName="Product_Name" (blur)="onProductNameChange(i)"
+                                            [ngClass]="{'is-invalid': (submitted || product.get('Product_Name')?.touched) && product.get('Product_Name')?.invalid }">
                                         <div class="invalid-feedback" *ngIf="(submitted || product.get('Product_Name')?.touched) &&
-                                            product.get('Product_Name')?.errors?.['required']">
+                                                  product.get('Product_Name')?.errors?.['required']">
                                             Product Name is required
                                         </div>
-                                        <br>
-                                    </div> -->
+                                    </div>
+
                                     <br>
                                     <div class="col-md-4">
                                         <label for="HSN_Code">HSN_Code<sup>*</sup></label>
@@ -674,9 +681,28 @@
                             </div><br>
 
                             <div class="col-md-6">
-                                <label>Vehicle Number</label>
+                                <!-- <label>Vehicle Number</label>
                                 <input class="form-control" formControlName="Vehicle_Number">
                             </div><br>
+                            <div class="col-md-4 mb-3"> -->
+                                <label class="form-label">Vehicle Number</label>
+
+                                <input type="text" class="form-control" formControlName="Vehicle_Number" maxlength="13"
+                                    [ngClass]="{
+            'is-invalid': Addinletchallanform.get('Vehicle_Number')?.invalid &&
+                          Addinletchallanform.get('Vehicle_Number')?.touched
+        }">
+
+                                <div class="text-danger" *ngIf="Addinletchallanform.get('Vehicle_Number')?.touched &&
+               Addinletchallanform.get('Vehicle_Number')?.errors?.['minlength']">
+                                    Vehicle number must contain at least 10 characters.
+                                </div>
+
+                                <div class="text-danger" *ngIf="Addinletchallanform.get('Vehicle_Number')?.touched &&
+               Addinletchallanform.get('Vehicle_Number')?.errors?.['maxlength']">
+                                    Vehicle number cannot exceed 10 characters.
+                                </div>
+                            </div>
 
                             <div class="col-md-6">
                                 <label>Remark</label>

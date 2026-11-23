@@ -158,3 +158,12 @@ h2, h5, h4, select, option, button {
     src: url('/assets/font/centurygothic.ttf');
     /* src: url('/assets/font/inter.regular.ttf'); */
 }
+
+.form-control.is-invalid {
+    border: 1px solid red !important;
+    box-shadow: none;
+}
+
+.text-danger {
+    font-size: 12px;
+}

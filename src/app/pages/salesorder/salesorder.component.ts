@@ -152,50 +152,6 @@ export class SalesorderComponent {
     this.items.push(this.createItem());
   }
 
-  // submitSalesOrder(): void {
-  //   if (this.AddSalesaOrderform.invalid) {
-  //     this.AddSalesaOrderform.markAllAsTouched();
-  //     return;
-  //   }
-
-  //   const formValue = this._rest.getRawValue();
-
-  //   const payload = {
-  //     Customer_Name: formValue.Customer_Name,
-  //     Company_Name: formValue.Company_Name,
-  //     Company_Address: formValue.Company_Address,
-  //     GST_No: formValue.GST_No,
-  //     Delivery_Address: formValue.Delivery_Address,
-  //     Discount_Amount: formValue.Discount_Amount || 0,
-  //     Remark: formValue.Remark || '',
-
-  //     items: formValue.items.map((item: any) => ({
-  //       Product_Name: item.Product_Name,
-  //       HSN_Code: item.HSN_Code,
-  //       Ordered_Quantity: item.Ordered_Quantity,
-  //       Rate: item.Rate
-  //     }))
-  //   };
-
-  //   this._rest.AddSalesOrder(payload).subscribe({
-  //     next: (response: any) => {
-  //       if (response.success) {
-  //         alert('Sales Order created successfully!');
-  //         // Keep your existing success logic here.
-  //       } else {
-  //         alert(response.message || 'Sales Order creation failed');
-  //       }
-  //     },
-  //     error: (error: any) => {
-  //       console.error(error);
-  //       alert(
-  //         error.error?.message ||
-  //         'Unable to create Sales Order'
-  //       );
-  //     }
-  //   });
-  // }
-
   createProduct(): FormGroup {
     return this.fb.group({
       Product_Name: ['', Validators.required],
@@ -218,10 +174,6 @@ export class SalesorderComponent {
       Delivery_Address: req.Delivery_Address,
     }, { emitEvent: false }); // ✅ STOP LOOP
   }
-
-  // get items(): FormArray {
-  //   return this.AddSalesaOrderform.get('items') as FormArray;
-  // }
 
   addProduct() {
     this.items.push(
@@ -313,31 +265,6 @@ calculateGrandTotal(): void {
     { emitEvent: false }
   );
 }
-
-  // calculateItem(index: number) {
-  //   const item = this.items.at(index);
-  //   const Rate = +item.get('Rate')!.value || 0;
-  //   const Quantity = +item.get('Ordered_Quantity')!.value || 0;
-  //   const SubTotal = Rate * Quantity;
-  //   item.patchValue({
-  //     SubTotal: SubTotal
-  //   }, { emitEvent: false })
-  //   this.calculateGrandTotal();
-  // }
-
-  // calculateGrandTotal() {
-  //   let subTotal = 0;
-  //   this.items.controls.forEach((item: any) => {
-  //     subTotal += Number(item.get('SubTotal')?.value) || 0;
-  //   });
-  //   const discount =
-  //     Number(this.AddSalesaOrderform.get('Discount_Amount')?.value) || 0;
-  //   const totalAmount = subTotal - discount;
-  //   this.AddSalesaOrderform.patchValue({
-  //     Sub_Total: subTotal,
-  //     Total_Amount: totalAmount
-  //   }, { emitEvent: false });
-  // }
 
   GetAllCustomer() {
     this._rest.AllCustomer().subscribe((data: any) => {

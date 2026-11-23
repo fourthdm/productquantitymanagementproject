@@ -9,6 +9,12 @@ import { RestService } from 'src/app/services/rest.service';
   styleUrls: ['./challans.component.css']
 })
 export class ChallansComponent implements OnInit {
+
+  Allinletchallan: any[] = [];
+
+  isSaleorderExists: boolean = false;
+  SalesOrderMessage: string = '';
+
   AllVendorchallan: any[] = [];
   AllVendordata: any[] = [];
   AddVendorChallanform: FormGroup;
@@ -33,7 +39,7 @@ export class ChallansComponent implements OnInit {
       Total_Amount: [''],
       Mode_of_Transport: [''],
       Transporter_Name: [''],
-      Vehicle_Number: [''],
+      Vehicle_Number: ['', [Validators.minLength(13)]],
       Remark: [''],
       Product_Status: [''],
       Delivery_Status: [''],
@@ -73,6 +79,54 @@ export class ChallansComponent implements OnInit {
     this.GetAllSalesOrders();
     this.GetAllVendors();
     this.AllVendorchallanDetails();
+    this.AllInletchallan();
+  }
+
+  AllInletchallan() {
+    this._rest.AllInletChallan().subscribe((data: any) => {
+      console.log(data);
+      this.Allinletchallan = data.data;
+    }, (err: any) => {
+      console.log(err);
+    });
+  }
+
+  onSalesOrderNumberSelect(Sales_Order_Number: string) {
+
+    if (!Sales_Order_Number) return;
+    this._rest.CheckSalesOrder(Sales_Order_Number).subscribe((res: any) => {
+      if (res.exists) {
+        this.isSaleorderExists = true;
+        this.SalesOrderMessage = 'InletChallan already exists for this SalesOrderNumber';
+      } else {
+        this.isSaleorderExists = false;
+        this.SalesOrderMessage = 'No InletChallan exists. You can create one';
+      }
+    });
+
+    const selectedReq = this.Allinletchallan.find(
+
+      (r: any) => r.Sales_Order_Number == Sales_Order_Number
+    );
+
+    if (!selectedReq) return;
+
+    // 🔹 Header auto-fill
+    this.Addinletchallanform.patchValue({
+      Sales_Order_Number: selectedReq.Sales_Order_Number,
+      Customer_Name: selectedReq.Customer_Name,
+      Company_Name: selectedReq.Company_Name,
+      Company_Address: selectedReq.Company_Address,
+      GST_No: selectedReq.GST_No,
+    });
+
+    // 🔹 CLEAR OLD PRODUCTS
+    this.items.clear();
+
+    // 🔹 PUSH PRODUCTS INTO FORMARRAY
+    selectedReq.items.forEach((p: any) => {
+      this.items.push(this.createProduct(p));
+    });
   }
 
 
@@ -124,7 +178,7 @@ export class ChallansComponent implements OnInit {
 
       Mode_of_Transport: [''],
       Transporter_Name: [''],
-      Vehicle_Number: ['', Validators.minLength(10)],
+      Vehicle_Number: ['', Validators.minLength(13)],
       Remark: [''],
 
       Work_Status: ['In Queue'],
@@ -508,7 +562,6 @@ export class ChallansComponent implements OnInit {
     });
   }
 
-
   onOperationChange(event: any, index: number) {
     const selectedOptions = Array.from(event.target.selectedOptions)
       .map((option: any) => option.value);
@@ -653,7 +706,7 @@ export class ChallansComponent implements OnInit {
 
         if (
           currentName.toLowerCase() !== productName.toLowerCase()
-        ) { return;}
+        ) { return; }
 
         if (response.success && response.found) {
           currentItem.patchValue({

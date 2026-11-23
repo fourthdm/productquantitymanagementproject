@@ -6,12 +6,14 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
+
 export class RestService {
 
-  // ApiUrl = 'http://localhost:3000';
-  ApiUrl = 'https://ysurveillance.com/ChallanServer'; 
+  ApiUrl = 'http://localhost:3000';
+  // ApiUrl = 'https://ysurveillance.com/ChallanServer'; 
 
   constructor(private _State: StateService, private _http: HttpClient) { }
+
   Login(data: any) {
     return this._http.post(this.ApiUrl + '/Adminlogin', data);
   }
@@ -204,6 +206,11 @@ export class RestService {
   }
 
   //InletChallan API
+
+  CheckSalesOrder(Sales_Order_Number:any){
+    return this._http.get(this.ApiUrl + '/CheckaSalesOrder/' + Sales_Order_Number);
+  }
+
   AddInletchallan(data: any) {
     return this._http.post(this.ApiUrl + '/AddInletchallan', data);
   }
@@ -268,8 +275,8 @@ export class RestService {
     return this._http.post(this.ApiUrl + '/ChallanbyDeliveryStatus', data);
   }
 
-  InletchallanDatabySaleOrderNumber(data:any){
-    return this._http.post(this.ApiUrl + '/ChallanbySalesorder',data);
+  InletchallanDatabySaleOrderNumber(data: any) {
+    return this._http.post(this.ApiUrl + '/ChallanbySalesorder', data);
   }
 
   GetInletHistory(Challan_id: any) {
@@ -455,7 +462,7 @@ export class RestService {
   }
 
   UpdateVendorChallanReceipt(data: any) {
-    return this._http.post( `${this.ApiUrl}/UpdateVendorChallanReceipt`, data);
+    return this._http.post(`${this.ApiUrl}/UpdateVendorChallanReceipt`, data);
   }
 
 }

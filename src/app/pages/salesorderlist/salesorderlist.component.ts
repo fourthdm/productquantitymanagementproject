@@ -40,7 +40,7 @@ export class SalesorderlistComponent {
       Discount_Amount: [''],
       Mode_of_Transport: [''],
       Transporter_Name: [''],
-      Vehicle_Number: ['', Validators.minLength(10)],
+      Vehicle_Number: ['', Validators.minLength(13)],
       Remark: [''],
       Work_Status: ['In Queue'],
       Delivery_Status: ['Not Delivered'],

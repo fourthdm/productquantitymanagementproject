@@ -145,3 +145,13 @@ sup{
 b{
     color: #000;
 }
+
+
+.form-control.is-invalid {
+    border: 1px solid red !important;
+    box-shadow: none;
+}
+
+.text-danger {
+    font-size: 12px;
+}
