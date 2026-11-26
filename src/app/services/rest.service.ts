@@ -207,9 +207,13 @@ export class RestService {
 
   //InletChallan API
 
-  CheckSalesOrder(Sales_Order_Number:any){
-    return this._http.get(this.ApiUrl + '/CheckaSalesOrder/' + Sales_Order_Number);
+  CheckSalesOrder(Sales_Order_Number: string) {
+    return this._http.get(`${this.ApiUrl}/CheckaSalesOrder/${encodeURIComponent(Sales_Order_Number)}`);
   }
+
+  // CheckSalesOrder(Sales_Order_Number:any){
+  //   return this._http.get(this.ApiUrl + '/CheckaSalesOrder/' + Sales_Order_Number);
+  // }
 
   AddInletchallan(data: any) {
     return this._http.post(this.ApiUrl + '/AddInletchallan', data);

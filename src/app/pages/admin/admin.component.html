@@ -16,10 +16,10 @@
                                 <input type="text" class="form-control" id="exampleInputEmail1"
                                     aria-describedby="emailHelp" formControlName="Name" placeholder="Enter Name"
                                     [ngClass]="{'is-invalid': (submitted || AddAdminForm.get('Name')?.touched) &&
-                  AddAdminForm.get('Name')?.invalid }">
+                    AddAdminForm.get('Name')?.invalid }">
 
                                 <div class="invalid-feedback" *ngIf="(submitted || AddAdminForm.get('Name')?.touched) &&
-            AddAdminForm.get('Name')?.errors?.['required']">
+                    AddAdminForm.get('Name')?.errors?.['required']">
                                     Name is required.
                                 </div>
 
@@ -30,10 +30,10 @@
                                 <input type="text" class="form-control" id="exampleInputEmail1"
                                     aria-describedby="emailHelp" formControlName="PhoneNo" placeholder="Enter  Phone No"
                                     [ngClass]="{'is-invalid': (submitted || AddAdminForm.get('PhoneNo')?.touched) &&
-                  AddAdminForm.get('PhoneNo')?.invalid }">
+                    AddAdminForm.get('PhoneNo')?.invalid }">
 
                                 <div class="invalid-feedback" *ngIf="(submitted || AddAdminForm.get('PhoneNo')?.touched) &&
-            AddAdminForm.get('PhoneNo')?.errors?.['required']">
+                    AddAdminForm.get('PhoneNo')?.errors?.['required']">
                                     PhoneNo is required.
                                 </div>
                             </div>
@@ -43,10 +43,10 @@
                                 <input type="text" class="form-control" id="exampleInputEmail1"
                                     aria-describedby="emailHelp" formControlName="Email" placeholder="Enter  Email"
                                     [ngClass]="{'is-invalid': (submitted || AddAdminForm.get('Email')?.touched) &&
-                  AddAdminForm.get('Email')?.invalid }">
+                    AddAdminForm.get('Email')?.invalid }">
 
                                 <div class="invalid-feedback" *ngIf="(submitted || AddAdminForm.get('Email')?.touched) &&
-            AddAdminForm.get('Email')?.errors?.['required']">
+                    AddAdminForm.get('Email')?.errors?.['required']">
                                     Email is required.
                                 </div>
                             </div>
@@ -56,10 +56,10 @@
                                 <input type="text" class="form-control" id="exampleInputEmail1"
                                     aria-describedby="emailHelp" formControlName="Username"
                                     placeholder="Enter  Username" [ngClass]="{'is-invalid': (submitted || AddAdminForm.get('Username')?.touched) &&
-                  AddAdminForm.get('Username')?.invalid }">
+                    AddAdminForm.get('Username')?.invalid }">
 
                                 <div class="invalid-feedback" *ngIf="(submitted || AddAdminForm.get('Username')?.touched) &&
-            AddAdminForm.get('Username')?.errors?.['required']">
+                    AddAdminForm.get('Username')?.errors?.['required']">
                                     Username is required.
                                 </div>
                             </div>
@@ -75,14 +75,15 @@
                                 <label for="Role">Role :<sup>*</sup> </label>
                                 <select class="form-select form-select-sm" formControlName="Role"
                                     aria-label="select example" [ngClass]="{'is-invalid': (submitted || AddAdminForm.get('Role')?.touched) &&
-                  AddAdminForm.get('Role')?.invalid }">
+                    AddAdminForm.get('Role')?.invalid }">
 
                                     <option value="Admin">Admin </option>
                                     <option value="Manager">Manager </option>
                                     <option value="Dispatch Manager">Transport Manager </option>
+                                    <option value="Engineer">Engineer </option>
                                 </select>
                                 <div class="invalid-feedback" *ngIf="(submitted || AddAdminForm.get('Role')?.touched) &&
-            AddAdminForm.get('Role')?.errors?.['required']">
+                    AddAdminForm.get('Role')?.errors?.['required']">
                                     Role is required.
                                 </div>
                             </div>
@@ -91,7 +92,7 @@
                                 <label for="Status">Status :<sup>*</sup> </label>
                                 <select class="form-select form-select-sm" formControlName="Status"
                                     aria-label="select example" [ngClass]="{'is-invalid': (submitted || AddAdminForm.get('Status')?.touched) &&
-                  AddAdminForm.get('Status')?.invalid }">
+                     AddAdminForm.get('Status')?.invalid }">
                                     <option value="Active">Active</option>
                                     <option value="In Active">In Active </option>
                                 </select>
@@ -431,79 +432,3 @@
     </div>
 
 </div>
-
-<!-- <div class="modal fade" id="deleteModal" tabindex="-1">
-
-    <div class="modal-dialog">
-
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5>Delete Admin</h5>
-            </div>
-
-            <div class="modal-body">
-
-                <label>Enter Admin Password</label>
-
-                <div class="input-group mb-3">
-                    <input [type]="liked ? 'password' : 'adminPassword'" type="Password" class="form-control"
-                        [(ngModel)]="adminPassword" placeholder="Enter Password" required>
-                    <span class="btn btn-outline-secondary" type="" [ngClass]="{
-                                                        'fa-eye-slash': !liked,
-                                                        'fa-eye': liked }" (click)="Show()" id="button-addon2"><i
-                            class="fa-solid fa-eye-slash"></i>
-                    </span>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-
-                <button class="btn btn-secondary" data-bs-dismiss="modal">
-                    Cancel
-                </button>
-
-                <button class="btn btn-danger" (click)="DeleteAdmin()">
-                    Delete
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div> -->
-
-<!-- <div class="modal fade" id="deleteModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 class="modal-title">Confirm Delete</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-
-            <div class="modal-body">
-
-                <p>Please enter your password to continue.</p>
-
-                <input type="password" class="form-control" [(ngModel)]="deletePassword" placeholder="Enter Password">
-
-            </div>
-
-            <div class="modal-footer">
-
-                <button class="btn btn-secondary" data-bs-dismiss="modal">
-                    Cancel
-                </button>
-
-                <button class="btn btn-danger" (click)="DeleteAdmins()">
-                    Delete
-                </button>
-
-            </div>
-
-        </div>
-    </div>
-</div> -->

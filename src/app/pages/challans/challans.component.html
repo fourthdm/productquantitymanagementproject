@@ -47,32 +47,31 @@
                         <br>
                         <div class="row">
                             <div class="col-md-4 mb-3">
+
                                 <label>Sales Order Number <sup>*</sup></label>
-                                <div *ngIf="SalesOrderMessage"
-                                    [ngClass]="isSaleorderExists ? 'text-danger' : 'text-success'" class="mt-2">
-                                    {{ SalesOrderMessage }}
-                                </div>
+
                                 <select class="form-control" formControlName="Sales_Order_Number"
                                     (change)="onSalesOrderNumberSelect($any($event.target).value)">
+
                                     <option value="">-- Select Sales Order Number --</option>
-                                    <option *ngFor="let r of AllSaleorders" [value]="r.Sales_Order_Number">
-                                        {{r.Sales_Order_Number}}
+
+                                    <option *ngFor="let order of AllSaleorders" [value]="order.Sales_Order_Number">
+                                        {{order.Sales_Order_Number}}
                                     </option>
-                                    <!-- <option *ngFor="let r of Allinletchallan" [value]="r.Sales_Order_Number">
-                                        {{r.Sales_Order_Number}}
-                                    </option> -->
+
                                 </select>
 
-                                <!-- <select class="form-control" formControlName="Sales_Order_Number" [ngClass]="{
-                        'is-invalid': submitted && Addinletchallanform.get('Sales_Order_Number')?.invalid}">
-                                    <option value="">-- Select Sales Order Number --</option>
-                                    <option *ngFor="let order of AllSaleorders" [value]="order.Sales_Order_Number">
-                                        {{ order.Sales_Order_Number }}
-                                    </option>
-                                </select>
-                                <div class="invalid-feedback">
-                                    Sales Order Number is required.
-                                </div> -->
+                                <div *ngIf="SalesOrderChecked" class="mt-2 p-2 rounded"
+                                    [ngClass]="isSaleorderExists ? 'alert alert-danger' : 'alert alert-success'">
+
+                                    <i class="fa"
+                                        [ngClass]="isSaleorderExists ? 'fa-exclamation-circle' : 'fa-check-circle'">
+                                    </i>
+
+                                    {{SalesOrderMessage}}
+
+                                </div>
+
                             </div>
 
                             <div class="col-md-4 mb-3">

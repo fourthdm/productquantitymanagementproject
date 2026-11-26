@@ -13,6 +13,7 @@ export class ChallansComponent implements OnInit {
   Allinletchallan: any[] = [];
 
   isSaleorderExists: boolean = false;
+  SalesOrderChecked: boolean = false;
   SalesOrderMessage: string = '';
 
   AllVendorchallan: any[] = [];
@@ -93,41 +94,191 @@ export class ChallansComponent implements OnInit {
 
   onSalesOrderNumberSelect(Sales_Order_Number: string) {
 
-    if (!Sales_Order_Number) return;
-    this._rest.CheckSalesOrder(Sales_Order_Number).subscribe((res: any) => {
-      if (res.exists) {
-        this.isSaleorderExists = true;
-        this.SalesOrderMessage = 'InletChallan already exists for this SalesOrderNumber';
-      } else {
-        this.isSaleorderExists = false;
-        this.SalesOrderMessage = 'No InletChallan exists. You can create one';
-      }
-    });
+  this.SalesOrderMessage = '';
+  this.SalesOrderChecked = false;
+  this.isSaleorderExists = false;
 
-    const selectedReq = this.Allinletchallan.find(
-
-      (r: any) => r.Sales_Order_Number == Sales_Order_Number
-    );
-
-    if (!selectedReq) return;
-
-    // 🔹 Header auto-fill
-    this.Addinletchallanform.patchValue({
-      Sales_Order_Number: selectedReq.Sales_Order_Number,
-      Customer_Name: selectedReq.Customer_Name,
-      Company_Name: selectedReq.Company_Name,
-      Company_Address: selectedReq.Company_Address,
-      GST_No: selectedReq.GST_No,
-    });
-
-    // 🔹 CLEAR OLD PRODUCTS
+  if (!Sales_Order_Number) {
     this.items.clear();
-
-    // 🔹 PUSH PRODUCTS INTO FORMARRAY
-    selectedReq.items.forEach((p: any) => {
-      this.items.push(this.createProduct(p));
-    });
+    return;
   }
+
+  // Check existing Inlet Challan
+  this._rest.CheckSalesOrder(Sales_Order_Number).subscribe({
+
+    next: (res: any) => {
+
+      this.SalesOrderChecked = true;
+
+      if (res.exists) {
+
+        this.isSaleorderExists = true;
+        this.SalesOrderMessage =
+          'Inlet Challan already exists for this Sales Order Number!';
+
+      } else {
+
+        this.isSaleorderExists = false;
+        this.SalesOrderMessage =
+          'No Inlet Challan exists. You can create one!';
+
+      }
+
+    },
+
+    error: (err: any) => {
+
+      console.error(err);
+
+      this.SalesOrderChecked = false;
+      this.SalesOrderMessage =
+        'Unable to check existing Inlet Challan!';
+
+    }
+
+  });
+
+  // Find Sales Order
+  const selectedReq = this.AllSaleorders.find(
+    (r: any) => r.Sales_Order_Number === Sales_Order_Number
+  );
+
+  if (!selectedReq) return;
+
+  // Auto-fill customer details
+  this.Addinletchallanform.patchValue({
+    Sales_Order_Number: selectedReq.Sales_Order_Number,
+    Customer_Name: selectedReq.Customer_Name,
+    Company_Name: selectedReq.Company_Name,
+    Company_Address: selectedReq.Company_Address,
+    GST_No: selectedReq.GST_No,
+    Delivery_Address: selectedReq.Delivery_Address
+  });
+
+  // Clear previous products
+  this.items.clear();
+
+  // Add products
+  selectedReq.items.forEach((p: any) => {
+    this.items.push(this.createProduct(p));
+  });
+
+}
+
+  // onSalesOrderNumberSelect(Sales_Order_Number: string) {
+
+  //   this.SalesOrderMessage = '';
+  //   this.SalesOrderChecked = false;
+  //   this.isSaleorderExists = false;
+
+  //   if (!Sales_Order_Number) {
+  //     this.items.clear();
+  //     return;
+  //   }
+
+  //   // Check existing Inlet Challan
+  //   this._rest.CheckSalesOrder(Sales_Order_Number).subscribe({
+
+  //     next: (res: any) => {
+
+  //       this.SalesOrderChecked = true;
+
+  //       if (res.exists === true) {
+
+  //         this.isSaleorderExists = true;
+
+  //         this.SalesOrderMessage =
+  //           'Inlet Challan already exists for this Sales Order Number!';
+
+  //       } else {
+
+  //         this.isSaleorderExists = false;
+
+  //         this.SalesOrderMessage =
+  //           'No Inlet Challan exists. You can create one!';
+
+  //       }
+  //     },
+
+  //     error: (err: any) => {
+
+  //       console.error(err);
+
+  //       this.SalesOrderChecked = false;
+  //       this.SalesOrderMessage = 'Unable to check Inlet Challan. Please try again.';
+
+  //     }
+  //   });
+
+
+  //   // Get selected Sales Order
+  //   const selectedReq = this.AllSaleorders.find(
+  //     (r: any) => r.Sales_Order_Number === Sales_Order_Number
+  //   );
+
+  //   if (!selectedReq) return;
+
+  //   // Fill customer details
+  //   this.Addinletchallanform.patchValue({
+
+  //     Sales_Order_Number: selectedReq.Sales_Order_Number,
+  //     Customer_Name: selectedReq.Customer_Name,
+  //     Company_Name: selectedReq.Company_Name,
+  //     Company_Address: selectedReq.Company_Address,
+  //     GST_No: selectedReq.GST_No,
+  //     Delivery_Address: selectedReq.Delivery_Address
+
+  //   });
+
+  //   // Clear old products
+  //   this.items.clear();
+
+  //   // Add selected Sales Order products
+  //   selectedReq.items.forEach((p: any) => {
+
+  //     this.items.push(this.createProduct(p));
+
+  //   });
+
+  // }
+
+  // onSalesOrderNumberSelect(Sales_Order_Number: string) {
+
+  //   if (!Sales_Order_Number) return;
+  //   this._rest.CheckSalesOrder(Sales_Order_Number).subscribe((res: any) => {
+  //     if (res.exists) {
+  //       this.isSaleorderExists = true;
+  //       this.SalesOrderMessage = 'InletChallan already exists for this SalesOrderNumber';
+  //     } else {
+  //       this.isSaleorderExists = false;
+  //       this.SalesOrderMessage = 'No InletChallan exists. You can create one';
+  //     }
+  //   });
+
+  //   const selectedReq = this.Allinletchallan.find(
+
+  //     (r: any) => r.Sales_Order_Number == Sales_Order_Number
+  //   );
+
+  //   if (!selectedReq) return;
+
+  //   // 🔹 Header auto-fill
+  //   this.Addinletchallanform.patchValue({
+  //     Sales_Order_Number: selectedReq.Sales_Order_Number,
+  //     Customer_Name: selectedReq.Customer_Name,
+  //     Company_Name: selectedReq.Company_Name,
+  //     Company_Address: selectedReq.Company_Address,
+  //     GST_No: selectedReq.GST_No,
+  //   });
+
+  //   // 🔹 CLEAR OLD PRODUCTS
+  //   this.items.clear();
+
+  //   // 🔹 PUSH PRODUCTS INTO FORMARRAY
+  //   selectedReq.items.forEach((p: any) => {
+  //     this.items.push(this.createProduct(p));
+  //   });
+  // }
 
 
   GetAllVendors() {
