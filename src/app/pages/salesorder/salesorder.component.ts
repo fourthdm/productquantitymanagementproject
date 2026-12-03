@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 import { distinctUntilChanged } from 'rxjs';
 import { RestService } from 'src/app/services/rest.service';
 import * as XLSX from 'xlsx';
@@ -20,7 +21,7 @@ export class SalesorderComponent {
   submitted = false;
   pro: any;
 
-  constructor(private _rest: RestService, private fb: FormBuilder) {
+  constructor(private _rest: RestService, private fb: FormBuilder, private _toastr:ToastrService) {
     this.AddSalesaOrderform = this.fb.group({
       Customer_Name: ['', [Validators.required]],
       Company_Name: ['', [Validators.required]],
@@ -188,6 +189,9 @@ export class SalesorderComponent {
     this.submitted = true;
     if (this.AddSalesaOrderform.invalid) {
       alert('Fill all required fields');
+      this._toastr.warning(
+          'Fill all required fields'
+        );
       return;
     }
 
@@ -207,6 +211,9 @@ export class SalesorderComponent {
       this.AddSalesaOrderform.value
     ).subscribe({
       next: (res: any) => {
+          this._toastr.success(
+        res.message 
+        );
         alert(res.message);
         console.log(res);
         this.AddSalesaOrderform.reset();

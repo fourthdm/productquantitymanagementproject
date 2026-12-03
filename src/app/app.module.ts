@@ -33,6 +33,9 @@ import { AdmindeletedComponent } from './deletedhistory/admindeleted/admindelete
 import { CustomerdeletedComponent } from './deletedhistory/customerdeleted/customerdeleted.component';
 import { VendordeletedComponent } from './deletedhistory/vendordeleted/vendordeleted.component';
 
+import { ToastrModule } from 'ngx-toastr';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -69,7 +72,17 @@ import { VendordeletedComponent } from './deletedhistory/vendordeleted/vendordel
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
-    NgxPaginationModule
+    NgxPaginationModule,
+    ToastrModule.forRoot(
+      {
+        timeOut: 3000,
+        positionClass: 'toast-top-right',
+        preventDuplicates: true,
+        progressBar: true,
+        closeButton: true
+      }
+    ),
+    BrowserAnimationsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
