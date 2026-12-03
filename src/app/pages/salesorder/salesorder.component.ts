@@ -33,7 +33,6 @@ export class SalesorderComponent {
       Remark: [''],
       Sales_Order_Status: [''],
       items: this.fb.array([
-        // this.createProduct()
         this.createItem()
       ])  // 🔥 REQUIRED
     })

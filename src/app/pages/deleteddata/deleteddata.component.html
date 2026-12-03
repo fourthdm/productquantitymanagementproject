@@ -37,7 +37,7 @@
                                         <td> {{ history.VendorChallan_Code }} </td>
                                         <td> {{ history.Deleted_By_Admin_Name }} </td>
                                         <td> {{ history.Deletion_Reason }} </td>
-                                        <td> {{ history.Deleted_Date | date :'dd-MM-yyyy hh:mm a' }} </td>
+                                        <td> {{ history.Deleted_Date | date :'dd-MM-yyyy, hh:mm a' }} </td>
                                     </tr>
                                     <tr *ngIf="AllDeletionHistory.length === 0">
                                         <td colspan="7" class="text-center"> No deletion history found. </td>
@@ -81,7 +81,7 @@
                                         <td> {{ inlethistory.Challan_Code }} </td>
                                         <td> {{ inlethistory.Deleted_By_Admin_Name }} </td>
                                         <td> {{ inlethistory.Deletion_Reason }} </td>
-                                        <td> {{ inlethistory.Deleted_Date | date :'dd-MM-yyyy hh:mm a' }} </td>
+                                        <td> {{ inlethistory.Deleted_Date | date :'dd-MM-yyyy, hh:mm a' }} </td>
                                     </tr>
                                     <tr *ngIf="AllInletDeletionHistory.length === 0">
                                         <td colspan="7" class="text-center"> No deletion history found. </td>
@@ -91,6 +91,7 @@
                         </div>
                     </div>
                 </div>
+                <br>
             </div><br>
             <br>
 
@@ -124,7 +125,7 @@
                                         <td> {{ salesorder.Sales_Order_Number }} </td>
                                         <td> {{ salesorder.Deleted_By_Admin_Name }} </td>
                                         <td> {{ salesorder.Deletion_Reason }} </td>
-                                        <td> {{ salesorder.Deleted_Date | date :'dd-MM-yyyy hh:mm a' }} </td>
+                                        <td> {{ salesorder.Deleted_Date | date :'dd-MM-yyyy, hh:mm a' }} </td>
                                     </tr>
                                     <tr *ngIf="AllSalesOrder.length === 0">
                                         <td colspan="7" class="text-center"> No deletion history found. </td>
@@ -166,7 +167,7 @@
                                         <td> {{ Vendorhistory.Vendor_Code }} </td>
                                         <td> {{ Vendorhistory.Deleted_By_Admin_Name }} </td>
                                         <td> {{ Vendorhistory.Deletion_Reason }} </td>
-                                        <td> {{ Vendorhistory.Deleted_Date | date :'dd-MM-yyyy hh:mm a' }} </td>
+                                        <td> {{ Vendorhistory.Deleted_Date | date :'dd-MM-yyyy, hh:mm a' }} </td>
                                     </tr>
                                     <tr *ngIf="AllVendorDeletionHistory.length === 0">
                                         <td colspan="7" class="text-center"> No deletion history found. </td>
@@ -208,7 +209,7 @@
                                         <td> {{ CustomerHistory.Customer_Code }} </td>
                                         <td> {{ CustomerHistory.Deleted_By_Admin_Name }} </td>
                                         <td> {{ CustomerHistory.Deletion_Reason }} </td>
-                                        <td> {{ CustomerHistory.Deleted_Date | date :'dd-MM-yyyy hh:mm a' }} </td>
+                                        <td> {{ CustomerHistory.Deleted_Date | date :'dd-MM-yyyy, hh:mm a' }} </td>
                                     </tr>
                                     <tr *ngIf="AllCustomerDeletionHistory.length === 0">
                                         <td colspan="7" class="text-center"> No deletion history found. </td>
@@ -251,7 +252,7 @@
                                         <td> {{ adminHistory.Code }} </td>
                                         <td> {{ adminHistory.Deleted_By_Admin_Name }} </td>
                                         <td> {{ adminHistory.Deletion_Reason }} </td>
-                                        <td> {{ adminHistory.Deleted_Date | date :'dd-MM-yyyy hh:mm a' }} </td>
+                                        <td> {{ adminHistory.Deleted_Date | date :'dd-MM-yyyy, hh:mm a' }} </td>
                                     </tr>
                                     <tr *ngIf="AllAdminDeletionHistory.length === 0">
                                         <td colspan="7" class="text-center"> No deletion history found. </td>

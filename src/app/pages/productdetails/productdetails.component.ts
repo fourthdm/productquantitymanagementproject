@@ -16,6 +16,7 @@ export class ProductdetailsComponent implements OnInit {
   ngOnInit(): void {
     this.ExtraProduct();
   }
+  
   ExtraProduct() {
     this._rest.ExtraProduct().subscribe((data: any) => {
       console.log(data);

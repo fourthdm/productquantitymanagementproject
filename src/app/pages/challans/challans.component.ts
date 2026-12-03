@@ -92,38 +92,27 @@ export class ChallansComponent implements OnInit {
     });
   }
 
-  onSalesOrderNumberSelect(Sales_Order_Number: string) {
+
+onSalesOrderNumberSelect(Sales_Order_Number: string): void {
 
   this.SalesOrderMessage = '';
   this.SalesOrderChecked = false;
   this.isSaleorderExists = false;
 
   if (!Sales_Order_Number) {
-    this.items.clear();
     return;
   }
 
-  // Check existing Inlet Challan
   this._rest.CheckSalesOrder(Sales_Order_Number).subscribe({
 
     next: (res: any) => {
 
       this.SalesOrderChecked = true;
+      this.isSaleorderExists = !!res.exists;
 
-      if (res.exists) {
-
-        this.isSaleorderExists = true;
-        this.SalesOrderMessage =
-          'Inlet Challan already exists for this Sales Order Number!';
-
-      } else {
-
-        this.isSaleorderExists = false;
-        this.SalesOrderMessage =
-          'No Inlet Challan exists. You can create one!';
-
-      }
-
+      this.SalesOrderMessage = res.exists
+        ? 'Inlet Challan already exists for this Sales Order Number!'
+        : 'No Inlet Challan exists. You can create one!';
     },
 
     error: (err: any) => {
@@ -133,153 +122,69 @@ export class ChallansComponent implements OnInit {
       this.SalesOrderChecked = false;
       this.SalesOrderMessage =
         'Unable to check existing Inlet Challan!';
-
     }
-
   });
-
-  // Find Sales Order
-  const selectedReq = this.AllSaleorders.find(
-    (r: any) => r.Sales_Order_Number === Sales_Order_Number
-  );
-
-  if (!selectedReq) return;
-
-  // Auto-fill customer details
-  this.Addinletchallanform.patchValue({
-    Sales_Order_Number: selectedReq.Sales_Order_Number,
-    Customer_Name: selectedReq.Customer_Name,
-    Company_Name: selectedReq.Company_Name,
-    Company_Address: selectedReq.Company_Address,
-    GST_No: selectedReq.GST_No,
-    Delivery_Address: selectedReq.Delivery_Address
-  });
-
-  // Clear previous products
-  this.items.clear();
-
-  // Add products
-  selectedReq.items.forEach((p: any) => {
-    this.items.push(this.createProduct(p));
-  });
-
 }
 
-  // onSalesOrderNumberSelect(Sales_Order_Number: string) {
 
-  //   this.SalesOrderMessage = '';
-  //   this.SalesOrderChecked = false;
-  //   this.isSaleorderExists = false;
+//   onSalesOrderNumberSelect(Sales_Order_Number: string) {
+//   this.SalesOrderMessage = '';
+//   this.SalesOrderChecked = false;
+//   this.isSaleorderExists = false;
 
-  //   if (!Sales_Order_Number) {
-  //     this.items.clear();
-  //     return;
-  //   }
+//   if (!Sales_Order_Number) {
+//     this.items.clear();
+//     return;
+//   }
 
-  //   // Check existing Inlet Challan
-  //   this._rest.CheckSalesOrder(Sales_Order_Number).subscribe({
+//   // Check existing Inlet Challan
+//   this._rest.CheckSalesOrder(Sales_Order_Number).subscribe({
 
-  //     next: (res: any) => {
+//     next: (res: any) => {
+//       this.SalesOrderChecked = true;
+//       if (res.exists) {
+//         this.isSaleorderExists = true;
+//         this.SalesOrderMessage =
+//           'Inlet Challan already exists for this Sales Order Number!';
+//       } else {
+//         this.isSaleorderExists = false;
+//         this.SalesOrderMessage =
+//           'No Inlet Challan exists. You can create one!';
+//       }
+//     },
+//     error: (err: any) => {
+//       console.error(err);
+//       this.SalesOrderChecked = false;
+//       this.SalesOrderMessage =
+//         'Unable to check existing Inlet Challan!';
+//     }
+//   });
 
-  //       this.SalesOrderChecked = true;
+//   // Find Sales Order
+//   const selectedReq = this.AllSaleorders.find(
+//     (r: any) => r.Sales_Order_Number === Sales_Order_Number
+//   );
 
-  //       if (res.exists === true) {
+//   if (!selectedReq) return;
 
-  //         this.isSaleorderExists = true;
+//   // Auto-fill customer details
+//   this.Addinletchallanform.patchValue({
+//     Sales_Order_Number: selectedReq.Sales_Order_Number,
+//     Customer_Name: selectedReq.Customer_Name,
+//     Company_Name: selectedReq.Company_Name,
+//     Company_Address: selectedReq.Company_Address,
+//     GST_No: selectedReq.GST_No,
+//     Delivery_Address: selectedReq.Delivery_Address
+//   });
 
-  //         this.SalesOrderMessage =
-  //           'Inlet Challan already exists for this Sales Order Number!';
+//   // Clear previous products
+//   this.items.clear();
 
-  //       } else {
-
-  //         this.isSaleorderExists = false;
-
-  //         this.SalesOrderMessage =
-  //           'No Inlet Challan exists. You can create one!';
-
-  //       }
-  //     },
-
-  //     error: (err: any) => {
-
-  //       console.error(err);
-
-  //       this.SalesOrderChecked = false;
-  //       this.SalesOrderMessage = 'Unable to check Inlet Challan. Please try again.';
-
-  //     }
-  //   });
-
-
-  //   // Get selected Sales Order
-  //   const selectedReq = this.AllSaleorders.find(
-  //     (r: any) => r.Sales_Order_Number === Sales_Order_Number
-  //   );
-
-  //   if (!selectedReq) return;
-
-  //   // Fill customer details
-  //   this.Addinletchallanform.patchValue({
-
-  //     Sales_Order_Number: selectedReq.Sales_Order_Number,
-  //     Customer_Name: selectedReq.Customer_Name,
-  //     Company_Name: selectedReq.Company_Name,
-  //     Company_Address: selectedReq.Company_Address,
-  //     GST_No: selectedReq.GST_No,
-  //     Delivery_Address: selectedReq.Delivery_Address
-
-  //   });
-
-  //   // Clear old products
-  //   this.items.clear();
-
-  //   // Add selected Sales Order products
-  //   selectedReq.items.forEach((p: any) => {
-
-  //     this.items.push(this.createProduct(p));
-
-  //   });
-
-  // }
-
-  // onSalesOrderNumberSelect(Sales_Order_Number: string) {
-
-  //   if (!Sales_Order_Number) return;
-  //   this._rest.CheckSalesOrder(Sales_Order_Number).subscribe((res: any) => {
-  //     if (res.exists) {
-  //       this.isSaleorderExists = true;
-  //       this.SalesOrderMessage = 'InletChallan already exists for this SalesOrderNumber';
-  //     } else {
-  //       this.isSaleorderExists = false;
-  //       this.SalesOrderMessage = 'No InletChallan exists. You can create one';
-  //     }
-  //   });
-
-  //   const selectedReq = this.Allinletchallan.find(
-
-  //     (r: any) => r.Sales_Order_Number == Sales_Order_Number
-  //   );
-
-  //   if (!selectedReq) return;
-
-  //   // 🔹 Header auto-fill
-  //   this.Addinletchallanform.patchValue({
-  //     Sales_Order_Number: selectedReq.Sales_Order_Number,
-  //     Customer_Name: selectedReq.Customer_Name,
-  //     Company_Name: selectedReq.Company_Name,
-  //     Company_Address: selectedReq.Company_Address,
-  //     GST_No: selectedReq.GST_No,
-  //   });
-
-  //   // 🔹 CLEAR OLD PRODUCTS
-  //   this.items.clear();
-
-  //   // 🔹 PUSH PRODUCTS INTO FORMARRAY
-  //   selectedReq.items.forEach((p: any) => {
-  //     this.items.push(this.createProduct(p));
-  //   });
-  // }
-
+//   // Add products
+//   selectedReq.items.forEach((p: any) => {
+//     this.items.push(this.createProduct(p));
+//   });
+// }
 
   GetAllVendors() {
     this._rest.AllVendor().subscribe((data: any) => {
@@ -298,7 +203,6 @@ export class ChallansComponent implements OnInit {
       console.log(err);
     });
   }
-
 
   GetAllSalesOrders(): void {
     this._rest.AllSalesOrders()
@@ -343,16 +247,13 @@ export class ChallansComponent implements OnInit {
   createProduct(item?: any): FormGroup {
     return this.fb.group({
       Product_id: [item?.Product_id ?? null],
-
       SalesOrderItem_id: [
         item?.SalesOrderItem_id ?? null
       ],
-
       Product_Name: [
         item?.Product_Name ?? '',
         Validators.required
       ],
-
       HSN_Code: [
         item?.HSN_Code ?? ''
       ],
@@ -412,146 +313,306 @@ export class ChallansComponent implements OnInit {
   }
 
   autoFillBySalesOrder(salesOrderNumber: string): void {
-    this.items.clear();
 
-    if (!salesOrderNumber) {
-      this.Addinletchallanform.patchValue({
-        Customer_Name: '',
-        Company_Name: '',
-        Company_Address: '',
-        GST_No: '',
-        Delivery_Address: '',
-        Discount_Amount: 0
-      });
+  this.items.clear();
 
-      this.calculateGrandTotal();
-      return;
-    }
-
-    const order = this.AllSaleorders.find(
-      (item: any) =>
-        String(item.Sales_Order_Number) === String(salesOrderNumber)
-    );
-
-    if (!order) {
-      console.error('Sales order not found:', salesOrderNumber);
-      return;
-    }
+  if (!salesOrderNumber) {
 
     this.Addinletchallanform.patchValue({
-      Customer_Name: order.Customer_Name ?? '',
-      Company_Name: order.Company_Name ?? '',
-      Company_Address: order.Company_Address ?? '',
-      GST_No: order.GST_No ?? '',
-      Delivery_Address: order.Delivery_Address ?? '',
-      Discount_Amount: Number(order.Discount_Amount) || 0
-    });
-
-    const products = Array.isArray(order.items)
-      ? order.items
-      : [];
-
-    products.forEach((item: any) => {
-
-      const productForm = this.createProduct(item);
-
-      this.items.push(productForm);
-
-      // Fetch available extra stock for every product.
-      this.LoadExtraStock(productForm);
-
+      Customer_Name: '',
+      Company_Name: '',
+      Company_Address: '',
+      GST_No: '',
+      Delivery_Address: '',
+      Discount_Amount: 0
     });
 
     this.calculateGrandTotal();
-
-    console.table(
-      this.items.getRawValue().map((product: any) => ({
-        Product_Name: product.Product_Name,
-        Product_id: product.Product_id,
-        SalesOrderItem_id: product.SalesOrderItem_id
-      }))
-    );
-
-    this.calculateGrandTotal();
+    return;
   }
 
-  LoadExtraStock(productForm: FormGroup): void {
-    const productName = String(
-      productForm.get('Product_Name')?.value || ''
-    ).trim();
+  const order = this.AllSaleorders.find(
+    (item: any) =>
+      String(item.Sales_Order_Number) === String(salesOrderNumber)
+  );
 
-    const hsnCode = String(
-      productForm.get('HSN_Code')?.value || ''
-    ).trim();
+  if (!order) {
+    console.error('Sales order not found:', salesOrderNumber);
+    return;
+  }
 
-    if (!productName) {
-      return;
-    }
+  this.Addinletchallanform.patchValue({
 
-    this._rest.GetProductExtraStock(
-      productName,
-      hsnCode
-    ).subscribe({
-      next: (res: any) => {
+    Customer_Name: order.Customer_Name ?? '',
+    Company_Name: order.Company_Name ?? '',
+    Company_Address: order.Company_Address ?? '',
+    GST_No: order.GST_No ?? '',
+    Delivery_Address: order.Delivery_Address ?? '',
+    Discount_Amount: Number(order.Discount_Amount) || 0
 
-        const available = Number(
-          res.Available_Quantity
-        ) || 0;
+  });
 
-        productForm.patchValue({
-          Available_Extra_Stock: available
-        }, { emitEvent: false });
+  const products = Array.isArray(order.items)
+    ? order.items
+    : [];
 
-        const index = this.items.controls.indexOf(productForm);
+  products.forEach((item: any) => {
 
-        if (index !== -1) {
-          this.CalculateStock(index);
-        }
-      },
+    const productForm = this.createProduct(item);
 
-      error: (err: any) => {
-        console.error('Stock fetch error:', err);
+    this.items.push(productForm);
 
-        productForm.patchValue({
-          Available_Extra_Stock: 0
-        }, { emitEvent: false });
+    // Fetch stock for this exact FormGroup.
+    this.LoadExtraStock(productForm);
 
-        const index = this.items.controls.indexOf(productForm);
+  });
 
-        if (index !== -1) {
-          this.CalculateStock(index);
-        }
+  this.calculateGrandTotal();
+
+}
+
+  // autoFillBySalesOrder(salesOrderNumber: string): void {
+  //   this.items.clear();
+
+  //   if (!salesOrderNumber) {
+  //     this.Addinletchallanform.patchValue({
+  //       Customer_Name: '',
+  //       Company_Name: '',
+  //       Company_Address: '',
+  //       GST_No: '',
+  //       Delivery_Address: '',
+  //       Discount_Amount: 0
+  //     });
+
+  //     this.calculateGrandTotal();
+  //     return;
+  //   }
+
+  //   const order = this.AllSaleorders.find(
+  //     (item: any) =>
+  //       String(item.Sales_Order_Number) === String(salesOrderNumber)
+  //   );
+
+  //   if (!order) {
+  //     console.error('Sales order not found:', salesOrderNumber);
+  //     return;
+  //   }
+
+  //   this.Addinletchallanform.patchValue({
+  //     Customer_Name: order.Customer_Name ?? '',
+  //     Company_Name: order.Company_Name ?? '',
+  //     Company_Address: order.Company_Address ?? '',
+  //     GST_No: order.GST_No ?? '',
+  //     Delivery_Address: order.Delivery_Address ?? '',
+  //     Discount_Amount: Number(order.Discount_Amount) || 0
+  //   });
+
+  //   const products = Array.isArray(order.items)
+  //     ? order.items
+  //     : [];
+
+  //   products.forEach((item: any) => {
+
+  //     const productForm = this.createProduct(item);
+
+  //     this.items.push(productForm);
+
+  //     // Fetch available extra stock for every product.
+  //     this.LoadExtraStock(productForm);
+
+  //   });
+
+  //   this.calculateGrandTotal();
+
+  //   console.table(
+  //     this.items.getRawValue().map((product: any) => ({
+  //       Product_Name: product.Product_Name,
+  //       Product_id: product.Product_id,
+  //       SalesOrderItem_id: product.SalesOrderItem_id
+  //     }))
+  //   );
+
+  //   this.calculateGrandTotal();
+  // }
+
+LoadExtraStock(productForm: FormGroup): void {
+
+  const productName = String(
+    productForm.get('Product_Name')?.value || ''
+  ).trim();
+
+  const hsnCode = String(
+    productForm.get('HSN_Code')?.value || ''
+  ).trim();
+
+  if (!productName) {
+    return;
+  }
+
+  this._rest.GetProductExtraStock(
+    productName,
+    hsnCode
+  ).subscribe({
+
+    next: (res: any) => {
+
+      console.log('Extra Stock API Response:', res);
+
+      const stockData = Array.isArray(res.data)
+        ? res.data[0]
+        : (res.data || res);
+
+      const available = Number(
+        stockData?.Available_Quantity
+      ) || 0;
+
+      productForm.patchValue({
+
+        Available_Extra_Stock: available
+
+      }, { emitEvent: false });
+
+      const index = this.items.controls.indexOf(productForm);
+
+      if (index !== -1) {
+        this.CalculateStock(index);
       }
-    });
-  }
 
-  CalculateStock(index: number): void {
-    const product = this.items.at(index) as FormGroup;
-    const ordered = Number(
-      product.get('Ordered_Quantity')?.value
-    ) || 0;
+      console.log('Stock Calculation:', {
+        Product: productName,
+        HSN: hsnCode,
+        Available: available,
+        StockUsed: productForm.get('Stock_Used')?.value,
+        ManufacturingRequired:
+          productForm.get('Manufacturing_Required')?.value
+      });
 
-    const available = Number(
-      product.get('Available_Extra_Stock')?.value
-    ) || 0;
+    },
 
-    const stockUsed = Math.min(
-      ordered,
-      available
-    );
+    error: (err: any) => {
 
-    const manufacturingRequired = Math.max(
-      0,
-      ordered - stockUsed
-    );
+      console.error('Stock fetch error:', err);
 
-    product.patchValue({
-      Stock_Used: stockUsed,
-      Manufacturing_Required: manufacturingRequired
-    }, { emitEvent: false });
+      productForm.patchValue({
+        Available_Extra_Stock: 0
+      }, { emitEvent: false });
 
-    this.CalculateProduction(index);
-  }
+      const index = this.items.controls.indexOf(productForm);
+
+      if (index !== -1) {
+        this.CalculateStock(index);
+      }
+    }
+  });
+}
+
+CalculateStock(index: number): void {
+
+  const product = this.items.at(index) as FormGroup;
+
+  const ordered = Number(
+    product.get('Ordered_Quantity')?.value
+  ) || 0;
+
+  const available = Number(
+    product.get('Available_Extra_Stock')?.value
+  ) || 0;
+
+  const stockUsed = Math.min(ordered, available);
+
+  const manufacturingRequired = Math.max(
+    0,
+    ordered - stockUsed
+  );
+
+  product.patchValue({
+
+    Stock_Used: stockUsed,
+    Manufacturing_Required: manufacturingRequired
+
+  }, { emitEvent: false });
+
+  this.CalculateProduction(index);
+}
+
+  // LoadExtraStock(productForm: FormGroup): void {
+  //   const productName = String(
+  //     productForm.get('Product_Name')?.value || ''
+  //   ).trim();
+
+  //   const hsnCode = String(
+  //     productForm.get('HSN_Code')?.value || ''
+  //   ).trim();
+
+  //   if (!productName) {
+  //     return;
+  //   }
+
+  //   this._rest.GetProductExtraStock(
+  //     productName,
+  //     hsnCode
+  //   ).subscribe({
+  //     next: (res: any) => {
+
+  //       const available = Number(
+  //         res.Available_Quantity
+  //       ) || 0;
+
+  //       productForm.patchValue({
+  //         Available_Extra_Stock: available
+  //       }, { emitEvent: false });
+
+  //       const index = this.items.controls.indexOf(productForm);
+
+  //       if (index !== -1) {
+  //         this.CalculateStock(index);
+  //       }
+  //     },
+
+  //     error: (err: any) => {
+  //       console.error('Stock fetch error:', err);
+
+  //       productForm.patchValue({
+  //         Available_Extra_Stock: 0
+  //       }, { emitEvent: false });
+
+  //       const index = this.items.controls.indexOf(productForm);
+
+  //       if (index !== -1) {
+  //         this.CalculateStock(index);
+  //       }
+  //     }
+  //   });
+  // }
+
+
+  // CalculateStock(index: number): void {
+  //   const product = this.items.at(index) as FormGroup;
+  //   const ordered = Number(
+  //     product.get('Ordered_Quantity')?.value
+  //   ) || 0;
+
+  //   const available = Number(
+  //     product.get('Available_Extra_Stock')?.value
+  //   ) || 0;
+
+  //   const stockUsed = Math.min(
+  //     ordered,
+  //     available
+  //   );
+
+  //   const manufacturingRequired = Math.max(
+  //     0,
+  //     ordered - stockUsed
+  //   );
+
+  //   product.patchValue({
+  //     Stock_Used: stockUsed,
+  //     Manufacturing_Required: manufacturingRequired
+  //   }, { emitEvent: false });
+
+  //   this.CalculateProduction(index);
+  // }
 
   GetItemTotal(index: number): number {
     const item = this.items.at(index);

@@ -2,16 +2,15 @@
     <br><br> <br>
     <h3> Sales Order's </h3>
     <br>
+
     <div class="card maincard">
         <div class="card-bodys">
-            <div class="text-end"><!-- Button trigger modal -->
-                <!-- <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#exampleModalhistory"
+            <div class="text-end">
+                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#exampleModalhistory"
                     title="View Intel Challan History">
                     <b class="historytext"> History</b>
-                </button> -->
-                <!-- <a data-bs-toggle="modal" data-bs-target="#exampleModalhistory">
-                    <b class="historytext"> History</b>
-                </a> -->
+                </button>
+               
             </div> <br>
             <div class="card cards" *ngFor="let c of AllSalesorders">
                 <div class="card-header">
@@ -21,16 +20,15 @@
                         date}}</span>
 
                     <span class="actions">
-                        <!-- <i class="fa-solid fa-trash-can text-danger"></i> -->
-                        <!-- <a data-bs-toggle="modal" data-bs-target="#deleteVendorModal"
-                            (click)="openDeleteModal(c.Challan_id)" title="Delete a Challan">
-                            <i class="fa-solid fa-trash-can text-danger"></i>
-                        </a>
+                       <a data-bs-toggle="modal" data-bs-target="#deleteVendorModal"
+                                    (click)="openDeleteModal(c.SalesOrder_id)" title="Delete a SalesOrder">
+                                    <i class="fa-solid fa-trash-can text-danger i"></i>
+                                </a>
 
                         <a> <i class="fa-solid fa-pencil" data-bs-toggle="modal" data-bs-target="#exampleModal"
-                                title="Edit a Challan" (click)="editRequirement(c.Challan_id)"></i></a>
-                        <a> <i class="fa-solid fa-print" (click)="printPdf(c.Challan_id)"
-                                title="Print a Challan"></i></a> -->
+                                title="Edit a Challan"  (click)="editRequirement(c.SalesOrder_id)"></i></a>
+                        <a> <i class="fa-solid fa-print"  (click)="printPdf(c.SalesOrder_id)"
+                                title="Print a Challan"></i></a>
                     </span>
                     <span class="times"><b>Time : </b>{{c.Added_Date | date:'hh:mm a'}}</span>
                 </div>
@@ -101,4 +99,308 @@
         </div>
     </div>
     <br><br>
+
+    <div class="modal fade" id="exampleModalhistory" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Sales Order History</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row" *ngIf="HeaderHistory.length == 0">
+                        <div class="text-center">
+                            <h2>Sales Order History Data Not Found</h2>
+                            <p>When Sales Order Updated by user then view all Sales Order History.</p>
+                        </div>
+                    </div>
+
+                    <div class="row" *ngIf="HeaderHistory.length > 0">
+
+                        <div *ngFor="let h of HeaderHistory" class="card cards mb-4">
+
+                            <div class="card-header">
+                               <b>Updated On :</b>
+                                {{h.Updated_Date | date}}, <b>Updated Time :</b> {{h.Updated_Date | date:"hh:mm:ss a"}}
+
+                            </div>
+
+                            <div class="card-body">
+
+                                <h5>Current History</h5>
+
+                                <p>Remark : {{h.old_salesorder.Remark}}
+                                    <span class="tranname">Sales Order  Status : {{h.old_salesorder.Sales_Order_Status}}</span>
+                                </p>
+                                <br>
+
+                                <h5>Updated History</h5>
+                                <p>
+                                    Remark : {{h.new_salesorder.Remark}}
+                                    <span class="tranname">Sales Order Status : {{h.new_salesorder.Sales_Order_Status}}</span>
+                                </p>
+
+
+                            </div>
+
+                        </div>
+
+                        <div class="tables" *ngFor="let p of ProductHistory">
+                            <table class="table table-bordered">
+
+                                <tr>
+                                    <th>Updated product</th>
+                                    <th>Product_Name</th>
+                                    <th>HSN_Code</th>
+                                    <th>Ordered_Quantity</th>
+                                    <th>Rate</th>
+                                    <th>SubTotal</th>
+                                </tr>
+
+                                <tr>
+                                    <td>Current Product</td>
+                                    <td>{{p.old_product?.Product_Name}}</td>
+                                    <td>{{p.old_product?.HSN_Code}}</td>
+                                    <td>{{p.old_product?.Ordered_Quantity}}</td>
+                                    <td>{{p.old_product?.Rate}} &#8377;</td>
+                                    <td>{{p.old_product?.SubTotal}} &#8377;</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Updated Product</td>
+                                    <td>{{p.new_product?.Product_Name}}</td>
+                                    <td>{{p.new_product?.HSN_Code}}</td>
+                                    <td>{{p.new_product?.Ordered_Quantity}}</td>
+                                    <td>{{p.new_product?.Rate}} &#8377;</td>
+                                    <td>{{p.new_product?.SubTotal}} &#8377;</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Update a SalesOrder</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="UpdateSalesOrderform">
+                    <br>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4><b>1. Customer Details</b></h4>
+                            <br>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label for="Customer_Name">Customer Name</label>
+                                    <br>
+                                    <input class="form-control" formControlName="Customer_Name">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label>Company Name</label>
+                                    <input class="form-control" formControlName="Company_Name">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label>Company Address</label>
+                                    <input class="form-control" formControlName="Company_Address">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label>Company GST No.</label>
+                                    <input class="form-control" formControlName="GST_No">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label>Delivery Address</label>
+                                    <input class="form-control" formControlName="Delivery_Address">
+                                </div>
+
+                            </div>
+                            <br>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4><b>2. Products</b></h4>
+                            <div formArrayName="itemsupdate">
+
+                                <div *ngFor="let product of itemsupdate.controls; let i=index" [formGroupName]="i"
+                                    class="border rounded p-3 mb-3">
+                                    <div class="row">
+                                        <!-- Product Name -->
+                                        <div class="col-md-3">
+                                            <label>Product Name</label>
+                                            <input class="form-control" formControlName="Product_Name">
+                                        </div>
+
+                                        <!-- HSN -->
+                                        <div class="col-md-2">
+                                            <label>HSN Code</label>
+                                            <input class="form-control" formControlName="HSN_Code">
+                                        </div>
+
+                                        <!-- Qty -->
+                                        <div class="col-md-2">
+                                            <label>Qty</label>
+                                            <input type="number" class="form-control" formControlName="Ordered_Quantity"
+                                                (input)="calculateSubtotal(i)">
+                                        </div>
+
+                                        <!-- Rate -->
+                                        <div class="col-md-2">
+                                            <label>Rate</label>
+                                            <input type="number" class="form-control" formControlName="Rate"
+                                                (input)="calculateSubtotal(i)">
+                                        </div>
+
+                                        <!-- Subtotal -->
+                                        <div class="col-md-2">
+                                            <label>Subtotal</label>
+                                            <input class="form-control" formControlName="SubTotal" readonly>
+                                        </div>
+
+                                        <!-- Remove -->
+                                        <div class="col-md-1 d-flex align-items-end">
+                                            <button class="btn btn-danger" type="button"
+                                                (click)="removeUpdateProduct(i)">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-success" type="button" (click)="addUpdatedProduct()">
+                                    Add New Product
+                                </button>
+                            </div>
+
+                            <div class="Discount">
+                                <div class="">
+                                    <label for="Discount_Amount">Discount Amount</label>
+                                    <input type="number" class="form-control" placeholder="Discount_Amount"
+                                        formControlName="Discount_Amount">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <br>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Remark</label>
+                                    <input class="form-control" formControlName="Remark">
+                                </div><br>
+                                <div class="col-md-6">
+                                    <label>Sales Order Status</label>
+                                    <select class="form-control" formControlName="Sales_Order_Status">
+                                        <option value="">-- Select Mode of Transport --</option>
+                                        <option value="Generate">Generate</option>
+                                        <option value="Processing">Processing</option>
+                                        <option value="Status Pending">Status Pending</option>
+                                        <option value="Confirm">Confirm</option>
+                                        <option value="Cancelled">Cancelled</option>
+                                    </select> <br>
+                                    <br>
+                                </div><br>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                    <div class="text-end">
+                        <button class="btn btn-primary ms-3" type="button" (click)="Update()">
+                            Save SalesOrder
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteVendorModal">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Delete SalesOrder
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Warning -->
+                <div class="alert alert-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <!-- This action cannot be undone. -->
+                    Please enter the admin password and deletion reason.
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Admin Password <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+                        <input [type]="liked ? 'text' : 'password'" class="form-control" [(ngModel)]="adminPassword"
+                            placeholder="Enter Admin Password" autocomplete="off">
+                        <button type="button" class="btn btn-outline-secondary" (click)="Show()">
+                            <i class="fa-solid" [ngClass]="liked ? 'fa-eye' : 'fa-eye-slash'">
+                            </i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deletion Reason -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Reason for Deletion
+                        <span class="text-danger">*</span>
+                    </label>
+                    <textarea class="form-control" rows="4" [(ngModel)]="deletionReason"
+                        placeholder="Enter reason for deleting this challan" maxlength="500">
+                    </textarea>
+                    <small class="text-muted">
+                        {{ deletionReason.length || 0 }}/500 characters
+                    </small>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="button" class="btn btn-danger" (click)="DeleteSalesorder()" [disabled]="isDeleting">
+                    <span *ngIf="isDeleting" class="spinner-border spinner-border-sm me-2">
+                    </span>
+                    {{ isDeleting ? 'Deleting...' : 'Delete SalesOrder' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 </div>

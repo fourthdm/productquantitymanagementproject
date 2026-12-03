@@ -17,7 +17,6 @@
         </div>
         <br>
 
-
         <div class="col-md-4">
             <label for="Company_Name"> <b>Select Company Name.</b> <br>
                 <select name="Company_Name" id="Company_Name" [(ngModel)]="Company_Name" class="form-select"
@@ -72,6 +71,13 @@
                     class="fa-solid fa-arrows-rotate"></i></button><br>
         </div>
         <br>
+
+         <div class="col-md-2">
+            <br>
+            <label for=""><b>Download</b> </label>
+            <br> <button class="btn btn-success" (click)="exportexcel()" title="Download excelfile"><i
+                    class="fa-solid fa-file-arrow-down"></i></button>
+        </div>
 
     </div>
     <br>
@@ -153,10 +159,11 @@
                                         <span class="badge bg-secondary"
                                             *ngIf="Ch.Sales_Order_Status === 'Completed'">Completed </span>
                                     </td>
-                                    <td><button *ngIf="Ch.Sales_Order_Status === 'Generate'"
+                                    <td>
+                                        <!-- <button *ngIf="Ch.Sales_Order_Status === 'Generate'"
                                             class="btn btn-success btn-sm me-2"
                                             (click)="ConfirmSalesOrder(Ch.SalesOrder_id)">
-                                            <i class="fa fa-check"></i> Confirm </button>
+                                            <i class="fa fa-check"></i> Confirm </button> -->
                                         <button *ngIf="Ch.Sales_Order_Status === 'Confirm'"
                                             class="btn btn-primary btn-sm"
                                             (click)="CreateInletChallan(Ch.SalesOrder_id)">

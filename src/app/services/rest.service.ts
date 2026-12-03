@@ -287,6 +287,10 @@ export class RestService {
     return this._http.get<any>(this.ApiUrl + "/GetInletHistory/" + Challan_id);
   }
 
+  GetSalesorderHistory(SalesOrder_id: any) {
+    return this._http.get<any>(this.ApiUrl + "/GetsalesOrderHistory/" + SalesOrder_id);
+  }
+
   DashboardInletchallan() {
     return this._http.get(this.ApiUrl + '/LimitedChallan');
   }

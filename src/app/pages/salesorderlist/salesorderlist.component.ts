@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { RestService } from 'src/app/services/rest.service';
-
+import * as XLSX from 'xlsx';
 declare var bootstrap: any;
 
 @Component({
@@ -323,68 +323,7 @@ export class SalesorderlistComponent {
     });
   }
 
-  // CreateInletChallan(SalesOrder_id: number): void {
-  //   if (!SalesOrder_id) {
-  //     alert('Sales Order ID is missing.');
-  //     return;
-  //   }
-  //   this._rest.SalesOrderbyId(SalesOrder_id).subscribe({
-  //     next: (res: any) => {
-  //       if (!res?.success) {
-  //         alert(res?.message || 'Unable to retrieve Sales Order.');
-  //         return;
-  //       }
-  //       const order = Array.isArray(res.data) ? res.data[0] : res.data;
-  //       if (!order) {
-  //         alert('Sales Order not found.');
-  //         return;
-  //       }
-  //       const id = Number(order.SalesOrder_id ?? order.Sales_Order_id);
-
-  //       if (!id) {
-  //         alert('Sales Order ID is missing from the response.');
-  //         return;
-  //       }
-
-  //       // Your backend requires exactly "Confirm".
-  //       if (order.Sales_Order_Status !== 'Confirm') {
-  //         alert('Confirm the Sales Order before creating an Inlet Challan.');
-  //         return;
-  //       }
-
-  //       this.SelectedSalesOrder = { ...order, SalesOrder_id: id };
-
-  //       // The Sales Order API must include its salesorderitems.
-  //       if (!Array.isArray(order.items) || order.items.length === 0) {
-  //         console.error('Sales Order items missing:', order);
-  //         alert(
-  //           'Sales Order products were not returned. Update the Sales Order API to include its items.'
-  //         );
-  //         return;
-  //       }
-
-  //       this.FillInletChallanForm(order);
-  //       const modalElement = document.getElementById('createInletChallanModal');
-  //       const bootstrap = (window as any).bootstrap;
-  //       if (!modalElement || !bootstrap) {
-  //         alert('Unable to open the Inlet Challan modal.');
-  //         return;
-  //       }
-
-  //       bootstrap.Modal
-  //         .getOrCreateInstance(modalElement)
-  //         .show();
-  //     },
-  //     error: (err: any) => {
-  //       console.error('Sales Order API Error:', err);
-  //       alert(
-  //         err.error?.message || 'Unable to load Sales Order details.'
-  //       );
-  //     }
-  //   });
-  // }
-
-  CreateInletChallan(SalesOrder_id: number) {
+   CreateInletChallan(SalesOrder_id: number) {
     this._rest.SalesOrderbyId(SalesOrder_id).subscribe({
       next: (res: any) => {
         console.log('Complete Sales Order:', res.data);
@@ -501,8 +440,7 @@ export class SalesorderlistComponent {
           alert(res?.message || 'Unable to create Inlet Challan.');
           return;
         }
-        alert(
-          `Inlet Challan created successfully!\nChallan Code: ${res.Challan_Code}`
+        alert( `Inlet Challan created successfully!\nChallan Code: ${res.Challan_Code}`
         );
         const modalElement = document.getElementById(
           'createInletChallanModal'
@@ -536,11 +474,9 @@ export class SalesorderlistComponent {
     const productName = String(
       productForm.get('Product_Name')?.value || ''
     ).trim();
-
     const hsnCode = String(
       productForm.get('HSN_Code')?.value || ''
     ).trim();
-
     if (!productName) {
       return;
     }
@@ -587,7 +523,6 @@ export class SalesorderlistComponent {
       Stock_Used: stockUsed,
       Manufacturing_Required: manufacturingRequired
     }, { emitEvent: false });
-
     this.CalculateProduction(index);
   }
 
@@ -672,7 +607,6 @@ export class SalesorderlistComponent {
       good - manufacturingRequired,
       0
     );
-
     item.patchValue({
       Good_Quantity: good,
       Extra_Quantity: extra
@@ -680,28 +614,23 @@ export class SalesorderlistComponent {
   }
 
   SaveProduction(product: any): void {
-
     const payload = {
       Produced_Quantity: Number(product.Produced_Quantity) || 0,
       Damaged_Quantity: Number(product.Damaged_Quantity) || 0,
       Faulty_Quantity: Number(product.Faulty_Quantity) || 0
     };
-
     this._rest.UpdateInletProductProduction(
       product.InletProduct_id,
       payload
     ).subscribe({
       next: (res: any) => {
-
         if (res.success) {
-
           alert(
             `Production updated successfully.\n` +
             `Good Quantity: ${res.Good_Quantity}\n` +
             `Extra Quantity: ${res.Extra_Quantity}\n` +
             `Added to Stock: ${res.Added_To_Stock}`
           );
-
           // Refresh the inlet product / production list here.
         }
       },
@@ -785,5 +714,97 @@ export class SalesorderlistComponent {
     });
   }
 
-
+   exportexcel(): void {
+      const data: any[][] = [];
+      // Header
+      data.push([
+        'Sr No',
+        'Sales_Order_Number',
+        'Customer_Name',
+        'Company_Name',
+        'Company_Address',
+        'GST_No',
+        'Delivery_Address',
+        'Sub_Total',
+        'Discount_Amount',
+        'Total_Amount',
+        'CGST_amount',
+        'SGST_amount',
+        'Grand_Total',
+        'Remark',
+        'Sales_Order_Status',
+        'Added_Date',
+        'Updated_Date',
+  
+        'Product',
+        'HSN_Code',
+        'Qty',
+        'Rate',
+        'Subtotal'
+      ]);
+  
+      const merges: XLSX.Range[] = [];
+  
+      let row = 1;
+  
+      this.AllSaleorders.forEach((challan: any, index: number) => {
+  
+        const startRow = row;
+  
+        challan.items.forEach((item: any, i: number) => {
+  
+          data.push([
+            i === 0 ? index + 1 : '',
+            i === 0 ? challan.Sales_Order_Number : '',
+            i === 0 ? challan.Customer_Name : '',
+            i === 0 ? challan.Company_Name : '',
+            i === 0 ? challan.Company_Address : '',
+            i === 0 ? challan.GST_No : '',
+            i === 0 ? challan.Delivery_Address : '',
+            i === 0 ? challan.Sub_Total : '',
+            i === 0 ? challan.Total_Amount : '',
+            i === 0 ? challan.Discount_Amount : '',
+            i === 0 ? challan.CGST_amount : '',
+            i === 0 ? challan.SGST_amount : '',
+            i === 0 ? challan.Grand_Total : '',
+            i === 0 ? challan.Remark : '',
+            i === 0 ? challan.Sales_Order_Status : '',
+            i === 0 ? challan.Added_Date : '',
+            i === 0 ? challan.Updated_Date : '',
+  
+            item.Product_Name,
+            item.HSN_Code,
+            item.Ordered_Quantity,
+            item.Rate,
+            item.SubTotal
+          ]);
+  
+          row++;
+        });
+  
+        const endRow = row - 21;
+  
+        if (endRow > startRow) {
+  
+          merges.push({ s: { r: startRow, c: 0 }, e: { r: endRow, c: 0 } });
+  
+          merges.push({ s: { r: startRow, c: 1 }, e: { r: endRow, c: 1 } });
+  
+          merges.push({ s: { r: startRow, c: 2 }, e: { r: endRow, c: 2 } });
+  
+        }
+  
+      });
+  
+      const worksheet = XLSX.utils.aoa_to_sheet(data);
+  
+      worksheet['!merges'] = merges;
+  
+      const workbook = XLSX.utils.book_new();
+  
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'All Challan');
+  
+      XLSX.writeFile(workbook, 'AllChallan.xlsx');
+    }
+  
 }
