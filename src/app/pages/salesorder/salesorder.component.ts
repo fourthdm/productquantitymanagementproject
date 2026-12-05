@@ -211,9 +211,7 @@ export class SalesorderComponent {
       this.AddSalesaOrderform.value
     ).subscribe({
       next: (res: any) => {
-          this._toastr.success(
-        res.message 
-        );
+        this._toastr.success(res.message);
         alert(res.message);
         console.log(res);
         this.AddSalesaOrderform.reset();

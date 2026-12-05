@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import { RestService } from 'src/app/services/rest.service';
 import * as XLSX from 'xlsx';
 declare var bootstrap: any;
@@ -29,7 +30,7 @@ export class SalesorderlistComponent {
 
   pro: any;
 
-  constructor(private _rest: RestService, private fb: FormBuilder, private router: Router) {
+  constructor(private _rest: RestService, private fb: FormBuilder, private router: Router, private _toastr:ToastrService) {
     this.InletChallanForm = this.fb.group({
       Sales_Order_Number: [''],
       Customer_Name: [''],
@@ -802,9 +803,9 @@ export class SalesorderlistComponent {
   
       const workbook = XLSX.utils.book_new();
   
-      XLSX.utils.book_append_sheet(workbook, worksheet, 'All Challan');
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'All Sales Orders');
   
-      XLSX.writeFile(workbook, 'AllChallan.xlsx');
+      XLSX.writeFile(workbook, 'AllSalesOrder.xlsx');
     }
   
 }

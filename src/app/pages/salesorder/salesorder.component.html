@@ -11,7 +11,8 @@
                         <h4><b>1. Customer Details</b></h4>
                         <br>
                         <div class="row">
-                            <div class="col-md-4">
+                            <!-- Select Customer name to gettng all customer data -->
+                            <div class="col-md-4"> 
                                 <label for="Customer_Name">Customer Name <sup>*</sup></label>
                                 <br>
                                 <select class="form-control" formControlName="Customer_Name" [ngClass]="{'is-invalid': (submitted || AddSalesaOrderform.get('Customer_Name')?.touched) &&
